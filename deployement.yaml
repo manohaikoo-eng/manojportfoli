@@ -1,32 +1,32 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: portfolio-web
+  name: nginx-app
   labels:
-    app: portfolio-web
+    app: nginx-app
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: portfolio-web
+      app: nginx-app
   template:
     metadata:
       labels:
-        app: portfolio-web
+        app: nginx-app
     spec:
       containers:
-        - name: web
-          image: nginx:alpine   # replace with your website's image
+        - name: nginx
+          image: nginx:1.27
           ports:
             - containerPort: 80
-          readinessProbe:
-            httpGet:
-              path: /
-              port: 80
           resources:
             requests:
-              cpu: 50m
+              cpu: 100m
               memory: 64Mi
             limits:
               cpu: 250m
               memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
